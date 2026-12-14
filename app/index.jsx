@@ -1,5 +1,6 @@
 import { StyleSheet, Text, View, Image } from 'react-native'
 import Logo from '../assets/img/logo_light.png'
+import { Link} from 'expo-router'
 
 const Home = () => {
   return (
@@ -8,7 +9,9 @@ const Home = () => {
       <Text style={styles.title}>The Number 1</Text>
       <Text style={styles.subtitle}>Reading List App</Text>
 
-   
+   <Link href="/about" style={styles.link}>
+        <Text>About Page</Text>
+      </Link>
     </View>
   )
 }
@@ -32,4 +35,9 @@ const styles = StyleSheet.create({
         marginTop: 10,
         marginBottom: 10,   
     },
+    link: {
+        marginVertical: 10,
+        borderBottomWidth: 1,
+    }
+
 })
