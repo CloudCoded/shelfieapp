@@ -1,5 +1,6 @@
 import { StyleSheet, Text, View, useColorScheme } from 'react-native'
 import { Colors } from '../constants/Colors'
+import ThemedText from '../components/ThemedText'
 
 const About = () => {
   const colorScheme = useColorScheme()
@@ -7,7 +8,9 @@ const About = () => {
 
   return (
     <View style={[styles.container, { backgroundColor: theme.background }]}>
-      <Text style={styles.title}>About</Text>
+      <ThemedText style={styles.title} title={true}>
+        About
+      </ThemedText>
     </View>
   )
 }

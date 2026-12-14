@@ -3,16 +3,24 @@ import Logo from '../assets/img/logo_light.png'
 import { Link} from 'expo-router'
 import ThemedView from '../components/ThemedView'
 import ThemedLogo from '../components/ThemedLogo'
+import ThemedText from '../components/ThemedText'
+import Spacer from '../components/Spacer'
 
 const Home = () => {
   return (
     <ThemedView style={styles.container}>
-        <ThemedLogo style={styles.img} />
-      <Text style={styles.title}>The Number 1</Text>
-      <Text style={styles.subtitle}>Reading List App</Text>
+        <ThemedLogo  />
+        <Spacer height={20} />
+      <ThemedText style={styles.title} title={true}>
+        The Number 1
+      </ThemedText>
+
+      <Spacer height={10} />
+      <ThemedText>Reading List App</ThemedText>
+      <Spacer />
 
    <Link href="/about" style={styles.link}>
-        <Text>About Page</Text>
+        <ThemedText>About Page</ThemedText>
       </Link>
     </ThemedView>
   )
@@ -29,9 +37,6 @@ const styles = StyleSheet.create({
     title: {
         fontWeight: 'bold',
         fontSize: 18,
-    },
-    img: {
-        marginVertical: 20,
     },
     subtitle: {
         marginTop: 10,
