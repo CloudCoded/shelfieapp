@@ -8,9 +8,7 @@ const ThemedView = ({ style, ...props }) => {
   return (
     <View style={[{backgroundColor: theme.background},style]} 
     {...props}
-    >
-      <Text>ThemedView</Text>
-    </View>
+    />
   )
 }
 

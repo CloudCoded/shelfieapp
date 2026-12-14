@@ -1,10 +1,11 @@
 import { StyleSheet, Text, View, Image } from 'react-native'
 import Logo from '../assets/img/logo_light.png'
 import { Link} from 'expo-router'
+import ThemedView from '../components/ThemedView'
 
 const Home = () => {
   return (
-    <View style={styles.container}>
+    <ThemedView style={styles.container}>
         <Image source={Logo} style={styles.img} />
       <Text style={styles.title}>The Number 1</Text>
       <Text style={styles.subtitle}>Reading List App</Text>
@@ -12,7 +13,7 @@ const Home = () => {
    <Link href="/about" style={styles.link}>
         <Text>About Page</Text>
       </Link>
-    </View>
+    </ThemedView>
   )
 }
 
