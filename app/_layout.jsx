@@ -1,4 +1,4 @@
-import { StyleSheet, Text, View, useColorScheme } from 'react-native'
+import { StyleSheet, useColorScheme } from 'react-native'
 import { Colors } from '../constants/Colors'
 import { Stack } from 'expo-router'
 import { StatusBar } from 'expo-status-bar'
@@ -15,8 +15,8 @@ const RootLayout = () => {
             },
             headerTintColor: theme.title,
         }}>
+            <Stack.Screen name="(auth)" options={{ headerShown: false }} />
             <Stack.Screen name="index" options={{ title: 'Home' }} />
-            <Stack.Screen name="about" options={{ title: 'About'   }} />
         </Stack>
   </>
   )
