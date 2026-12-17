@@ -1,12 +1,33 @@
-import { StyleSheet, Text } from 'react-native'
-import Logo from '../assets/img/logo_light.png'
+import { useState } from 'react'
+import { ActivityIndicator, StyleSheet, View } from 'react-native'
 import { Link} from 'expo-router'
+import { client } from '../lib/appwrite'
+import ThemedButton from '../components/ThemedButton'
 import ThemedView from '../components/ThemedView'
 import ThemedLogo from '../components/ThemedLogo'
 import ThemedText from '../components/ThemedText'
 import Spacer from '../components/Spacer'
 
 const Home = () => {
+  const [isPinging, setIsPinging] = useState(false)
+  const [pingStatus, setPingStatus] = useState('')
+
+  const checkAppwriteConnection = async () => {
+    setIsPinging(true)
+    setPingStatus('')
+
+    try {
+      await client.ping()
+      setPingStatus('Connected to Appwrite.')
+    } catch (error) {
+      setPingStatus(
+        `Could not connect to Appwrite: ${error instanceof Error ? error.message : String(error)}`
+      )
+    } finally {
+      setIsPinging(false)
+    }
+  }
+
   return (
     <ThemedView style={styles.container}>
         <ThemedLogo  />
@@ -17,6 +38,23 @@ const Home = () => {
 
       <Spacer height={10} />
       <ThemedText>Reading List App</ThemedText>
+      <ThemedButton
+        onPress={checkAppwriteConnection}
+        disabled={isPinging}
+        accessibilityRole="button"
+        accessibilityLabel="Check Appwrite connection"
+      >
+        {isPinging ? (
+          <ActivityIndicator color="#fff" />
+        ) : (
+          <ThemedText style={styles.buttonText}>Ping Appwrite</ThemedText>
+        )}
+      </ThemedButton>
+      {!!pingStatus && (
+        <View accessibilityLiveRegion="polite">
+          <ThemedText style={styles.pingStatus}>{pingStatus}</ThemedText>
+        </View>
+      )}
       <Spacer />
 
    <Link href="/login" style={styles.link}>
@@ -47,6 +85,14 @@ const styles = StyleSheet.create({
     subtitle: {
         marginTop: 10,
         marginBottom: 10,   
+    },
+    buttonText: {
+        color: '#fff',
+        textAlign: 'center',
+    },
+    pingStatus: {
+        maxWidth: 280,
+        textAlign: 'center',
     },
     link: {
         marginVertical: 10,
