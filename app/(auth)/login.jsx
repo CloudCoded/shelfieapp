@@ -12,11 +12,14 @@ import Spacer from "../../components/Spacer";
 import { Colors } from "../../constants/Colors";
 import ThemedButton from "../../components/ThemedButton";
 import ThemedTextInput from "../../components/ThemedTextInput";
+import { useUser } from "../../hooks/useUser";
 
 const Login = () => {
   const [email, setEmail] = React.useState("");
   const [password, setPassword] = React.useState("");
+  const { user } = useUser();
   const handleSubmit = () => {
+    console.log("User context:", user);
     console.log(
       "Login submitted with email:",
       email,
