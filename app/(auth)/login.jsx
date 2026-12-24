@@ -20,10 +20,9 @@ const Login = () => {
   const [error, setError] = React.useState(null);
   const { login } = useUser();
 
-
   const handleSubmit = async () => {
     setError(null); // Reset error state before attempting login
-     try {
+    try {
       await login(email, password);
     } catch (error) {
       setError(error.message);
@@ -59,7 +58,7 @@ const Login = () => {
           <Text style={{ color: "#f2f2f2" }}>Login</Text>
         </ThemedButton>
 
-        <Spacer/>
+        <Spacer />
         {error && <Text style={styles.error}>{error}</Text>}
 
         <Spacer height={100} />
@@ -101,7 +100,7 @@ const styles = StyleSheet.create({
   error: {
     color: Colors.warning,
     padding: 10,
-    backgroundColor: '#f5c1c8',
+    backgroundColor: "#f5c1c8",
     borderColor: Colors.warning,
     borderWidth: 1,
     borderRadius: 6,

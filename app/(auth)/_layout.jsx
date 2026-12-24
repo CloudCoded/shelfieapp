@@ -1,21 +1,22 @@
-import { Stack } from 'expo-router'
-import { StatusBar } from 'expo-status-bar'
-import { useUser } from '../../hooks/useUser'
-import GuestOnly from '../../components/auth/GuestOnly'
+import { Stack } from "expo-router";
+import { StatusBar } from "expo-status-bar";
+import { useUser } from "../../hooks/useUser";
+import GuestOnly from "../../components/auth/GuestOnly";
 
 const AuthLayout = () => {
   const { user } = useUser();
-  console.log(user)
+  console.log(user);
 
-  
   return (
     <GuestOnly>
-        <StatusBar style="auto" />
-        <Stack screenOptions={{
-            headerShown: false,
-        }} />
+      <StatusBar style="auto" />
+      <Stack
+        screenOptions={{
+          headerShown: false,
+        }}
+      />
     </GuestOnly>
-  )
-}
+  );
+};
 
-export default AuthLayout
+export default AuthLayout;
