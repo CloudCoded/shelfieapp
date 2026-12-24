@@ -32,23 +32,25 @@ export function UserProvider({ children }) {
     setUser(null);
   }
 
-  async function getInitialUserValue(){
-    try{
-        const response = await account.get();
-        setUser(response)
-    }catch(error){
-        setUser(null)
-    }finally{
-      setAuthChecked(true)
+  async function getInitialUserValue() {
+    try {
+      const response = await account.get();
+      setUser(response);
+    } catch (error) {
+      setUser(null);
+    } finally {
+      setAuthChecked(true);
     }
   }
 
   useEffect(() => {
     getInitialUserValue();
-  },[])
+  }, []);
 
   return (
-    <UserContext.Provider value={{ user, login, register, logout, authChecked }}>
+    <UserContext.Provider
+      value={{ user, login, register, logout, authChecked }}
+    >
       {children}
     </UserContext.Provider>
   );
